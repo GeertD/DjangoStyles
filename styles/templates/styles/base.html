@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block head %}
+        <title>Base</title>    
+    {% endblock head %}
+</head>
+<body>
+    <div id="sidebar">
+        {% block sidebar %}
+        <div>
+            <a href="{% url "index" %}">Home</a>
+            <a href="{% url "plain" %}">plain HTML</a>
+            <a href="{% url "bootstrap" %}">Bootstrap</a>
+        </div>
+        {% endblock %}
+    </div>
+
+    <div id="content">
+        {% block content %}
+            <p>Here comes the content</p>
+        {% endblock %}
+    </div>
+
+</body>
+</html>
