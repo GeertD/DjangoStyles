@@ -1,0 +1,122 @@
+{% extends "styles/base.html" %}
+
+{% block head %}
+    <title>Bootstrap</title>
+    <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css"
+    >
+    <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.colors.min.css"
+    >
+    <style>
+        tr:hover td {
+            background-color: #eeeeee;
+        }
+    </style>
+{% endblock head %}
+
+{% block content %}
+    <h1>PicoCSS</h1>
+    <main class="container">
+        <h1>Alerts</h1>
+        <p>using article tag for alerts</p>
+        {% for person in persons %}
+            <article class="pico-background-azure-100">
+                {{ person.name }} is about {{ person.age }} old...
+            </article>
+        {% endfor %}
+
+        <h1>Buttons</h1>
+        {% for person in persons %}
+            <button>{{person.name}}</button>
+        {% endfor %}
+
+        <p></p>
+        <h1>Breadcrumbs</h1>
+        <p>Not supported</p>
+        <nav>
+            <ol>
+                {% for person in persons %}
+                    <li>{{person.name}}</li>
+                {% endfor %}
+            </ol>
+        </nav>
+        <p></p>
+
+        <h1>Accordeon</h1>
+        {% for person in persons %}
+            <details name="example">
+                <summary>{{person.name}}</summary>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Quibusdam tempora rerum illum ratione, molestias in magnam culpa animi praesentium possimus?</p>
+                <p>Repellendus earum nulla, quisquam nostrum a velit impedit consequatur. Officiis id at fugit odio quasi eligendi doloremque delectus amet eius!</p>
+                <p>Nobis, ducimus expedita reprehenderit unde assumenda non, sequi incidunt inventore soluta corporis fuga optio, omnis ab consequuntur autem perspiciatis ad.</p>
+                <p>Ab quae autem culpa obcaecati impedit iusto fugit recusandae veniam, non quos tenetur debitis animi nulla, totam accusantium necessitatibus consequatur.</p>
+                <p>Blanditiis ipsum, non alias eius fugit tenetur aliquam atque commodi illum magnam a delectus corporis soluta temporibus quisquam asperiores magni?</p>
+            </details>
+        {% endfor %}
+
+        <h1>Cards</h1>
+        <div class="grid">
+            {% for person in persons %}
+            <article>
+                <header><b>{{person.name}}</b></header>
+                <p>Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dicta, dolor?</p>
+            </article>
+            
+            {% endfor %}
+        </div>
+        
+
+        <h1>Listgroup</h1>
+        <div>
+            {% for person in persons %}
+                <a href="#">{{person.name}}</a>
+            {% endfor %}
+        </div>
+        <p></p>
+
+        <h1>Table</h1>
+        <table>
+            <thead>
+                <tr>
+                    <th scope="col">Name</th>
+                    <th scope="col">Age</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for person in persons %}
+                <tr>
+                    <td>{{person.name }}</td>
+                    <td>{{person.age }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p></p>
+
+        <h1>Modal</h1>
+        <p>Possible, but need to implement some JS.</p>
+
+        <h1>Dropdown button</h1>
+            <details class="dropdown">
+            <summary>Show persons</summary>
+            <ul>
+                {% for person in persons %}
+                    <li><a href="#">{{person.name}}</a></li>
+                {% endfor %}
+            </ul>
+        </details>
+
+        <p></p>
+        <p></p>
+        <p></p>
+        <p></p>
+        <p></p>
+
+
+        </main>
+{% endblock content %}
+
+

@@ -20,4 +20,14 @@ def bootstrap(request):
     context = {'persons': persons}
     return render(request, "styles/bootstrap.html", context)
 
+def daisyUI(request):
+    context = {'persons': persons}
+    return render(request, "styles/daisyUI.html", context)
 
+def Bulma(request):
+    context = {'persons': persons}
+    return render(request, "styles/Bulma.html", context)
+
+def PicoCSS(request):
+    context = {'persons': persons}
+    return render(request, "styles/PicoCSS.html", context)

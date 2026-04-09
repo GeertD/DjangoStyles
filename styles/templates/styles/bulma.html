@@ -1,0 +1,174 @@
+{% extends "styles/base.html" %}
+
+{% block head %}
+    <title>Bootstrap</title>
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css"
+    >
+{% endblock head %}
+
+{% block content %}
+    <div class="content m-5">
+
+        <h1>Alerts</h1>
+        {% for person in persons %}
+            <div class="notification">
+                <button class="delete"></button>
+                {{ person.name }} is about {{ person.age }} old...
+            </div>
+        {% endfor %}
+
+        <h1 >Buttons</h1>
+        {% for person in persons %}
+            <button class="button">{{person.name}}</button>
+        {% endfor %}
+
+        <p></p>
+        <h1 >Breadcrumbs</h1>
+        <nav class="breadcrumb" aria-label="breadcrumb">
+            <ul>
+                {% for person in persons %}
+                    <li><a href="#">{{person.name}}</a></li>
+                {% endfor %}
+            </ul>
+        </nav>
+        <p></p>
+
+        <h1 >Accordeon</h1>
+        <p>Not supported by Bulma</p>
+        <div class="accordion" id="accordionExample">
+            {% for person in persons %}
+            <div class="accordion-item">
+                <h2 class="accordion-header">
+                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapse{{person.name}}" aria-expanded="false" aria-controls="collapse{{person.name}}">
+                    {{person.name}}
+                </button>
+                </h2>
+                <div id="collapse{{person.name}}" class="accordion-collapse collapse" data-bs-parent="#accordionExample">
+                <div class="accordion-body">
+                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptates sequi vitae, praesentium alias aliquam iure minima sint dolorem ab iste accusantium officiis assumenda optio accusamus nemo reprehenderit vel ducimus fugiat.
+                    Sequi, ullam. Voluptatibus tenetur neque necessitatibus, nulla excepturi qui maiores ipsam laborum. Voluptate labore voluptates, impedit tempora nostrum laborum repellat quod enim iste quisquam rem dolorem illum quaerat asperiores assumenda.
+                </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <p></p>
+
+        <h1 h1 >Cards</h1>
+        <div class="columns is-multiline">
+            {% for person in persons %}
+            <div class="card column is-half">
+                <header class="card-header">
+                    <p class="card-header-title">{{person.name}}</p>
+                    <button class="card-header-icon" aria-label="more options">
+                    <span class="icon">
+                        <i class="fas fa-angle-down" aria-hidden="true"></i>
+                    </span>
+                    </button>
+                </header>
+                <div class="card-content">
+                    <div class="content">
+                        Lorem ipsum dolor, sit amet consectetur adipisicing elit. Dicta, provident.
+                        Fugit dolores doloremque facere. Sit, obcaecati dignissimos. Labore, eos doloremque.
+                        In mollitia id quidem omnis dolorum doloribus, a similique quaerat!
+                        Error esse reiciendis temporibus impedit? Voluptatum nesciunt tempora omnis quibusdam.
+                        Recusandae quod, eius harum architecto cupiditate adipisci facilis! Temporibus, tempora!
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <p></p>
+
+        <h1>Listgroup</h1>
+        <p>Not supported, see panel</p>
+        <div>
+            {% for person in persons %}
+                <a href="#">{{person.name}}</a>
+            {% endfor %}
+        </div>
+        <p></p>
+
+        <h1>Table</h1>
+        <table class="table is-hoverable is-bordered">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Age</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for person in persons %}
+                <tr>
+                    <td>{{person.name }}</td>
+                    <td>{{person.age }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <p></p>
+
+        <h1 >Modal</h1>
+        <p>Bulma has no JS to start the modal, check documentation on how to add JS.</p>
+        <div class="modal">
+        <div class="modal-background"></div>
+        <div class="modal-content">
+            <!-- Any other Bulma elements you want -->
+        </div>
+        <button class="modal-close is-large" aria-label="close"></button>
+        </div>
+ 
+
+        <h1>Dropdown button</h1>
+        <p>need to add JS to open/close the dropdown</p>
+        <div class="dropdown is-active">
+        <div class="dropdown-trigger">
+            <button class="button" aria-haspopup="true" aria-controls="dropdown-menu">
+            <span>Show persons</span>
+            <span class="icon is-small">
+                <i class="fas fa-angle-down" aria-hidden="true"></i>
+            </span>
+            </button>
+        </div>
+        <div class="dropdown-menu" id="dropdown-menu" role="menu">
+            <div class="dropdown-content">
+                {% for person in persons %}
+                    <a href="#" class="dropdown-item"> {{person.name}} </a>
+                {% endfor %}
+            </div>
+        </div>
+        </div>
+ 
+
+        
+
+        
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    </div>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+{% endblock content %}
+
+

@@ -10,11 +10,14 @@
 <body>
     <div id="sidebar">
         {% block sidebar %}
-        <div>
+        <nav>
             <a href="{% url "index" %}">Home</a>
             <a href="{% url "plain" %}">plain HTML</a>
             <a href="{% url "bootstrap" %}">Bootstrap</a>
-        </div>
+            <a href="{% url "daisyUI" %}">daisyUI</a>
+            <a href="{% url "Bulma" %}">Bulma</a>
+            <a href="{% url "PicoCSS" %}">PicoCSS</a>
+        </nav>
         {% endblock %}
     </div>
 
